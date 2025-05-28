@@ -8,3 +8,7 @@ __pycache__/
 htmlcov/
 .pytest_cache/
 *.db
+
+# Coverage artifacts
+*.coverage
+htmlcov/
