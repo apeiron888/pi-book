@@ -15,9 +15,9 @@ RUN pip install --no-cache-dir -r requirements.txt --break-system-packages
 
 COPY . /app
 
-RUN pip install --no-cache-dir build \
+RUN pip install --no-cache-dir build==1.2.1 \
     && python -m build --wheel \
-    && pip install --no-cache-dir "dist/flowledger-0.1.0-py3-none-any.whl"
+    && pip install --no-cache-dir ./dist/flowledger-0.1.0-py3-none-any.whl
 
 RUN mkdir -p /logs/verifier \
     && echo 0 > /logs/verifier/reward.txt \
