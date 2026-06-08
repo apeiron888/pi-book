@@ -1,6 +1,6 @@
 FROM python:3.11-slim-bookworm
 
-LABEL maintainer="flowledger"
+LABEL maintainer="pi-book"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -17,13 +17,13 @@ COPY . /app
 
 RUN pip install --no-cache-dir build==1.2.1 \
     && python -m build --wheel \
-    && pip install --no-cache-dir ./dist/flowledger-0.1.0-py3-none-any.whl
+    && pip install --no-cache-dir ./dist/pi_book-0.1.0-py3-none-any.whl
 
 RUN mkdir -p /logs/verifier \
     && echo 0 > /logs/verifier/reward.txt \
     && chmod -R 0777 /logs
 
-RUN mkdir -p /tmp/flowledger
+RUN mkdir -p /tmp/pi-book
 
 USER root
 

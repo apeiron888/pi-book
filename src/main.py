@@ -15,7 +15,7 @@ from src.notifications.router import router as notifications_router
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="FlowLedger", version="0.1.0")
+    app = FastAPI(title="PiBook", version="0.1.0")
 
     app.add_middleware(ErrorHandlerMiddleware)
     app.add_middleware(RequestIDMiddleware)
